@@ -130,20 +130,21 @@ Flowchart nodes with HTML labels auto-wrap at a narrow default width (~200px in 
 - Keep every logical line short — ~25 characters or fewer — so items stay compact and don't wrap into each other.
 - Quote the label and build hierarchy explicitly: `<b>` on the heading and key terms, `<br/><br/>` between heading and body, then numbered or bulleted `action → outcome` lines.
 - More than a heading plus 2–3 short items → split into separate nodes or move the detail to surrounding prose (see [references/styling.md](styling.md) Labeling).
+- Still fuses into prose in the render → shorten the copy or split the node.
 - HTML labels are the default in `mermaid-cli` and most viewers; where a renderer has them off, use single-line labels instead.
 
 Valid source, unreadable render (fenced as `text` so viewers don't render it):
 
 ```text
 flowchart TD
-    step[Follow-up actions finish the order<br/>release the held funds once confirmed<br/>archive the record when everything settles]
+    step[Follow-up actions finish the job<br/>notify the requester once approved<br/>archive the record when everything completes]
 ```
 
 Prefer (quoted label, explicit hierarchy, short numbered lines):
 
 ```mermaid
 flowchart TD
-    step["<b>Follow-up actions</b><br/><br/>1. <b>release</b> → funds freed<br/>2. <b>archive</b> → record closed"]
+    step["<b>Follow-up actions</b><br/><br/>1. <b>notify</b> → requester told<br/>2. <b>archive</b> → record closed"]
 ```
 
 ## Theme-Safe Containers

@@ -130,7 +130,7 @@ Structural checks prove syntax; only a render proves readability. Title/border o
 - No overlapping lines reading as a single line.
 - Containers are visually distinct from connectors.
 - Diagram too crowded to verify → simplify or split.
-- Preview shows detached connectors, mis-anchored labels, or ambiguous targets → fix before completing.
+- Preview shows detached connectors, mis-anchored labels, run-on wrapped blocks, or ambiguous targets → fix before completing.
 
 Run format-specific validation and local CLI rendering (`mmdc`/`npx` or `drawio`, probing cross-platform before falling back to preview/manual review) per [references/mermaid.md](references/mermaid.md) and [references/drawio.md](references/drawio.md).
 
