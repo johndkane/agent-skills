@@ -65,7 +65,7 @@ erDiagram
 - No over-styling with classes unless styling carries meaning.
 - Preserve existing node IDs unless actively harmful; verify every referenced node ID is declared once and edges still land on the intended node after renames/refactors.
 - Unsupported syntax → pick a simpler construct.
-- All Mermaid text contrasts with its rendered surface: node labels, section labels, notes, connector labels. No theme/class styling that blends text into page, node fill, or label surface.
+- All Mermaid text, connectors, and container borders contrast with their rendered surface across both light and dark themes: node labels, section labels, notes, connector labels, and arrows crossing subgraphs. Never style subgraphs with opaque pastel fills that hide dark-mode grey arrows.
 - Label text is part of syntax validation: plain language, no embedded double quotes, escaped quotes, or dense punctuation.
 - No literal `\n` as a portable line break; use `<br/>` where supported, otherwise shorten or split wording.
 - Connector labels stay visually plain and background-transparent; no draw.io-style backfills, filled label plates, or semi-opaque boxes.
@@ -82,7 +82,7 @@ erDiagram
 - Linux fallbacks: `~/.local/bin`, `/usr/local/bin`, `/usr/bin`, `/snap/bin`, AppImage paths.
 - Standalone `.mmd` → render directly.
 - Mermaid in Markdown → extract the fenced block to a temp `.mmd`, render that.
-- `mmdc` not installed → `npx -y @mermaid-js/mermaid-cli -i in.mmd -o out.png -p puppeteer.json -s 2 -b white`, with a puppeteer config `{"executablePath":"<path/to/chromium-browser>"}` pointing at a locally installed Chromium-based browser (use forward slashes on Windows — JSON backslash escapes fail). Inspect the rendered PNG visually; if rendering is still unavailable, fall back to a Mermaid-compatible preview or manual structural validation and note that CLI rendering was unavailable. Never skip validation.
+- `mmdc` not installed → `npx -y @mermaid-js/mermaid-cli -i in.mmd -o out.png -p puppeteer.json -s 2 -b white`, with a puppeteer config `{"executablePath":"<path/to/chromium-browser>"}` pointing at a locally installed Chromium-based browser (use forward slashes on Windows — JSON backslash escapes fail). When a diagram uses custom node/subgraph styling, also render under dark mode (`-t dark -b "#0d1117"`) to verify arrows, borders, and titles stay legible on GitHub dark theme. Inspect the rendered PNG visually; if rendering is still unavailable, fall back to a Mermaid-compatible preview or manual structural validation and note that CLI rendering was unavailable. Never skip validation.
 
 ## Label Safety
 
@@ -144,4 +144,23 @@ Prefer (quoted label, explicit hierarchy, short numbered lines):
 ```mermaid
 flowchart TD
     step["<b>Follow-up actions</b><br/><br/>1. <b>release</b> → funds freed<br/>2. <b>archive</b> → record closed"]
+```
+
+## Theme-Safe Containers
+
+GitHub and dark-mode viewers render Mermaid arrows and edge-label plates in light grey suited to a dark page canvas. Styling a `subgraph` with an opaque near-white pastel fill (`fill:#e8f5e9`, `fill:#ffebee`, `fill:#e3f2fd`) makes dark-mode arrows nearly invisible inside the frame and creates jarring light boxes on dark pages.
+
+- Default to transparent grouping frames (`fill:none`) with a mid-tone semantic border (`stroke-width:2px`, dashed or solid) that contrasts with both `#ffffff` and `#0d1117` (e.g., `#43a047` green, `#1e88e5` blue, `#e53935` red, `#fb8c00` orange, `#8e24aa` purple).
+- Omit `color:` on transparent subgraph `style` lines so Mermaid's active theme chooses dark title text in light mode and light title text in dark mode automatically.
+- For nested containers where depth shading helps, use a low-opacity wash (`fill:#2e7d32,fill-opacity:0.10`) and still omit `color:` — never an opaque pastel hex.
+- Update the diagram legend to describe frames by their outline (e.g., `red-outlined frame`) rather than a light fill.
+
+```mermaid
+flowchart LR
+    classDef coreNode fill:#1b5e20,stroke:#0c3d10,color:#ffffff
+    subgraph core[Shared core]
+        api[API] --> svc[Service]
+    end
+    style core fill:none,stroke:#43a047,stroke-width:2px,stroke-dasharray:5 3
+    class api,svc coreNode
 ```

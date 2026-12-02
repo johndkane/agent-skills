@@ -20,7 +20,10 @@ Reuse the host repository's established semantic palette when one exists, and st
 - purple — runtime services, cross-cutting concerns
 - blue-grey/slate — neutral labels, legends, non-primary supporting elements
 
-Containers/bg sections: lighter tints of the same semantic family, darker outline.
+Containers/grouping frames:
+- On theme-adaptive canvases (Mermaid on GitHub, VS Code, Obsidian), default to transparent frames (`fill:none`) with a mid-tone semantic border (`2px`, dashed or solid) and theme-default title text (no hardcoded `color:`) so arrows, edge-label plates, and titles keep native contrast on both light and dark pages.
+- Use a low-opacity semantic wash (`fill-opacity:0.08–0.12`, still without hardcoded `color:`) only when nested containers need depth separation; never use opaque near-white pastel fills (`#e8f5e9`, `#ffebee`, `#e3f2fd`) in Mermaid, which wash out dark-mode grey connectors.
+- On explicit fixed-background canvases (draw.io with an opaque page fill), lighter semantic tints with darker outlines remain safe.
 Never style containers and connectors as the same kind of line. Grouping boundaries = structural framing, not another arrow.
 Treat as priority, not optional polish.
 

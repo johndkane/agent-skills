@@ -14,7 +14,7 @@ Project-agnostic and applicable to any software solution.
 .agents/skills/software-diagrams/
 ├── SKILL.md                           # workflow, type snapping, format priority, routing, cross-format validation, checklist
 └── references/
-    ├── mermaid.md                     # Mermaid declaration map, label safety, multi-line labels, subgraph titles, disconnected pieces, mmdc/npx CLI
+    ├── mermaid.md                     # Mermaid declaration map, label safety, multi-line labels, subgraph titles, theme-safe containers, disconnected pieces, mmdc/npx CLI
     ├── drawio.md                      # raw XML schema, encoded decoding, page bg, label vertices, XML checklist, CLI
     └── styling.md                     # palette, contrast, connectors vs containers, layout, below-diagram legends
 ```
@@ -51,15 +51,21 @@ human overview docs live on the `docs/users/` page.
   before structural edits (`references/drawio.md`).
 - **Theme-safe styling & below-diagram legends** (`references/styling.md`) —
   high-contrast fills or the host repo's palette; distinct container outlines vs
-  connector lines; weak contrast is a correctness failure. Every diagram whose
-  colors or shapes carry meaning gets a plain-text `Legend:` directly beneath
-  the diagram (never inside it) using portable glyphs covering every rendered
-  variant, including unstyled defaults.
+  connector lines; weak contrast is a correctness failure. Grouping frames split
+  by canvas: theme-adaptive Mermaid canvases get transparent frames with
+  mid-tone borders (low-opacity washes only for nested depth, never opaque
+  pastels), fixed-background draw.io keeps semantic tints with darker outlines.
+  Every diagram whose colors or shapes carry meaning gets a plain-text `Legend:`
+  directly beneath the diagram (never inside it) using portable glyphs covering
+  every rendered variant, including unstyled defaults, with frames described by
+  outline rather than fill.
 - **Mermaid safety** (`references/mermaid.md`) — single top-level declaration,
   edges to concrete nodes (not subgraph IDs), parser-safe plain labels,
   bg-transparent connector labels, multi-line labels kept to short lines with
   explicit `<b>`/`<br/><br/>` hierarchy so narrow auto-wrap cannot fuse them
-  into run-on text, subgraph-title collision fixes
+  into run-on text, theme-safe containers (`fill:none` frames with mid-tone
+  strokes, `color:` omitted so titles adapt, opaque pastel fills banned),
+  subgraph-title collision fixes
   (`subgraph id[" "]` + internal title node or `<br/>` padding; no `~~~`), and
   no disconnected clusters.
 - **draw.io raw XML** (`references/drawio.md`) — `compressed="false"`, explicit
@@ -69,8 +75,9 @@ human overview docs live on the `docs/users/` page.
   (`fillOpacity=70`) for edge and branch labels.
 - **Render verification** — syntax checks are insufficient: title/border
   overlaps, edges through labels, wrapped label text collapsing into run-on
-  blocks, and layout blowouts appear only in the render; inspect rendered
-  output using local `mmdc` (or `npx -y @mermaid-js/mermaid-cli` with a
+  blocks, dark-mode arrow/container contrast loss, and layout blowouts appear
+  only in the render; inspect rendered output (styled diagrams also under
+  `-t dark -b "#0d1117"`) using local `mmdc` (or `npx -y @mermaid-js/mermaid-cli` with a
   puppeteer config pointing at a local Chromium-based browser using forward
   slashes) or local `drawio` CLI before completing, falling back to
   preview/manual review with a note only when CLI tools are unavailable.

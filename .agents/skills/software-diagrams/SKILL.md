@@ -97,7 +97,7 @@ Priority:
 
 ## Mermaid
 
-Read [references/mermaid.md](references/mermaid.md) before writing or editing Mermaid diagrams — it owns Mermaid declaration syntax per standard diagram type, editing rules, parser-safe labels, multi-line label structure, subgraph title rendering, disconnected pieces, and `mmdc`/`npx` CLI validation.
+Read [references/mermaid.md](references/mermaid.md) before writing or editing Mermaid diagrams — it owns Mermaid declaration syntax per standard diagram type, editing rules, parser-safe labels, multi-line label structure, subgraph title rendering, theme-safe containers, disconnected pieces, and `mmdc`/`npx` CLI validation.
 
 ## Draw.io
 
@@ -121,12 +121,12 @@ Read [references/styling.md](references/styling.md) when applying color, contras
 
 ## Validation
 
-Structural checks prove syntax; only a render proves readability. Title/border overlaps, edges through labels, wrapped node text collapsing into run-on blocks, and layout blowouts appear only in the render — inspect rendered output before completing.
+Structural checks prove syntax; only a render proves readability. Title/border overlaps, edges through labels, wrapped node text collapsing into run-on blocks, dark-mode arrow/container contrast loss, and layout blowouts appear only in the render — inspect rendered output before completing.
 
 **Cross-format checks:**
 - Every edge starts and ends on an actual rendered node or shape.
 - Arrowheads visibly touch their intended targets in preview/render.
-- All text contrasts with its immediate surface (weak contrast is a correctness failure).
+- All text, connectors, and container borders contrast with their immediate surface across the target themes (weak contrast in light or dark mode is a correctness failure).
 - No overlapping lines reading as a single line.
 - Containers are visually distinct from connectors.
 - Diagram too crowded to verify → simplify or split.
