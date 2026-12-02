@@ -80,6 +80,18 @@ and the whole folder is what gets copied into whichever app you use.
   Needs Git on PATH.
   [Read more](docs/users/resolve-worktree-to-primary.md)
 
+- **[`software-diagrams`](.agents/skills/software-diagrams/SKILL.md)** —
+  creates and updates source-controlled software and infrastructure diagrams in
+  Mermaid (`.mmd` or Markdown fences) or uncompressed draw.io XML (`.drawio`).
+  Snaps automatically to the standard diagram type for each case (sequence,
+  state, ERD, class, C4/component architecture, deployment, network/infra
+  topology, DFD/threat model, event/messaging topology, CI/CD, observability,
+  flowchart/activity, dependency/hierarchy graph) unless you ask for another
+  type, keeps diagrams grounded in real code and theme-safe with below-diagram
+  legends, and checks rendered output with local `mmdc`/`npx` or `drawio` CLI
+  when available. Needs file access; shell rendering is optional.
+  [Read more](docs/users/software-diagrams.md)
+
 - **[`skill-verify`](.agents/skills/skill-verify/SKILL.md)** — the housekeeping
   skill for this repository: it checks that a skill is put together correctly
   (frontmatter, links, size, privacy) and reports what passes and what doesn't,

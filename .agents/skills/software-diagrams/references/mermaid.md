@@ -1,0 +1,123 @@
+# Mermaid Reference
+
+Use when a diagram is expressible as structured text without manual positioning.
+
+## Diagram Declarations
+
+Map the standard software diagram type chosen in `SKILL.md` to its portable Mermaid declaration:
+
+| Standard type | Mermaid declaration | Mermaid notes |
+| --- | --- | --- |
+| Sequence diagram | `sequenceDiagram` | Use explicit `participant`/`actor` aliases and return arrows (`-->>`) for responses |
+| State machine diagram | `stateDiagram-v2` | Always use `-v2` rather than legacy `stateDiagram`; include `[*]` start/end states |
+| Entity-relationship diagram (ERD) | `erDiagram` | Express cardinality with crow's-foot notation (`\|\|--o{`, `\|\|--\|{`) |
+| Class diagram | `classDiagram` | Reserve for static type/module structure; never use it for runtime service architecture |
+| Architecture / C4-style component | `flowchart` | Use explicit boundary subgraphs; use Mermaid `C4Context`/`C4Container` only when the target renderer is confirmed to support experimental C4 syntax |
+| Deployment diagram | `flowchart` | Model hosts, clusters, and environments as nested boundary subgraphs containing deployed units |
+| Network & infrastructure topology | `flowchart` | Nest VPC/VNet, subnet, and AZ/region subgraphs; label protocol/port and sync vs. async failover paths; switch to draw.io if nesting becomes crowded |
+| Data flow & threat-model (DFD) | `flowchart` | Use cylinders `[(Store)]` for data stores, dashed subgraphs for trust boundaries, and data-payload labels on edges |
+| Event / messaging topology | `flowchart` | Visually distinguish brokers/topics/queues from services; label event names on edges and show retry/DLQ paths explicitly |
+| CI/CD & release pipeline | `flowchart LR` | Run left-to-right across stage/environment subgraphs; mark manual approval gates and rollback paths clearly |
+| Observability & telemetry pipeline | `flowchart LR` | Separate signal paths (logs, metrics, traces) from instrumentation through collectors to stores, dashboards, and alerts |
+| Flowchart / activity diagram | `flowchart` | Keep one dominant flow direction (`TD` or `LR`); use subgraphs only when actor/stage swimlanes stay legible |
+| Dependency / hierarchy graph | `flowchart` | Use consistent single-direction dependency or inheritance arrows; call out cycles explicitly |
+| Git / schedule / timeline / UX | `gitGraph`, `gantt`, `timeline`, `journey`, `pie`, `mindmap` | Use only when the request directly calls for that specialized view |
+
+## Practical Patterns
+
+### Flowchart
+
+```mermaid
+flowchart TD
+    client[Client] --> api[API]
+    api --> db[(Database)]
+    api --> queue[Queue]
+```
+
+### Sequence Diagram
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant W as Web App
+    participant A as API
+    U->>W: Submit form
+    W->>A: POST /orders
+    A-->>W: 201 Created
+    W-->>U: Confirmation
+```
+
+### ER Diagram
+
+```mermaid
+erDiagram
+    USER ||--o{ ORDER : places
+    ORDER ||--|{ ORDER_ITEM : contains
+```
+
+## Editing Rules
+
+- Single top-level diagram declaration per fenced block or `.mmd` file unless the user wants multiple.
+- Short, stable node IDs and concise, human-readable, parser-safe labels; avoid inline paragraphs.
+- Subgraphs only when they materially clarify grouping.
+- Edges connect concrete nodes, not subgraph IDs; prefer nearby concrete or anchor nodes over distant container-like targets.
+- No over-styling with classes unless styling carries meaning.
+- Preserve existing node IDs unless actively harmful; verify every referenced node ID is declared once and edges still land on the intended node after renames/refactors.
+- Unsupported syntax → pick a simpler construct.
+- All Mermaid text contrasts with its rendered surface: node labels, section labels, notes, connector labels. No theme/class styling that blends text into page, node fill, or label surface.
+- Label text is part of syntax validation: plain language, no embedded double quotes, escaped quotes, or dense punctuation.
+- No literal `\n` as a portable line break; use `<br/>` where supported, otherwise shorten or split wording.
+- Connector labels stay visually plain and background-transparent; no draw.io-style backfills, filled label plates, or semi-opaque boxes.
+- `mmdc` installed → default validation path; require a successful render before the edit is complete.
+- Preview when possible; visually detached or ambiguous edges are correctness bugs.
+- Long edge misses target → re-layout nodes, add an intermediate anchor node, or split the diagram.
+
+## Local CLI Validation
+
+- Check `mmdc` first.
+- Probe cross-platform: `PATH` → package-manager shims → OS app install locations.
+- Windows fallbacks: `%AppData%\npm`, Scoop shims, Chocolatey `bin`, explicit install folders.
+- macOS fallbacks: `/opt/homebrew/bin`, `/usr/local/bin`, `~/Applications`, `/Applications`.
+- Linux fallbacks: `~/.local/bin`, `/usr/local/bin`, `/usr/bin`, `/snap/bin`, AppImage paths.
+- Standalone `.mmd` → render directly.
+- Mermaid in Markdown → extract the fenced block to a temp `.mmd`, render that.
+- `mmdc` not installed → `npx -y @mermaid-js/mermaid-cli -i in.mmd -o out.png -p puppeteer.json -s 2 -b white`, with a puppeteer config `{"executablePath":"<path/to/chromium-browser>"}` pointing at a locally installed Chromium-based browser (use forward slashes on Windows — JSON backslash escapes fail). Inspect the rendered PNG visually; if rendering is still unavailable, fall back to a Mermaid-compatible preview or manual structural validation and note that CLI rendering was unavailable. Never skip validation.
+
+## Label Safety
+
+- Prefer `Add apple`, `Cache hit`, `POST /orders` over embedded source-code examples.
+- Exact code/string literals like `Add("apple")` belong in surrounding Markdown, not inside a label.
+- Need a visual line break → `<br/>` if the family supports it; else shorten to a single-line phrase and move detail to prose.
+- No escaped quotes (`\"apple\"`) in labels; some renderers reject them even when structure is valid.
+- No literal `\n` in labels unless syntax explicitly interprets it and preview confirms.
+- Parser error near a label → simplify the label first and re-check before broader changes.
+
+### Safer Example
+
+Instead of (intentionally invalid syntax — fenced as `text` so viewers don't try to render it):
+
+```text
+flowchart TD
+    list -->|"Add(\"apple\"), Add(\"banana\")"| state
+```
+
+Prefer:
+
+```mermaid
+flowchart TD
+    list -->|"Add apple, Add banana"| state
+```
+
+Describe exact method calls in prose if precision matters.
+
+## Subgraph Titles
+
+Mermaid draws a subgraph title straddling the container's top border — exactly where edges entering the cluster are routed — so titles read struck-through, worst on short containers. Reproduced in stock `mermaid-cli`; not a viewer quirk.
+
+- Renderer-proof fix: make the title a node inside the container, wired into the flow (`title1 --> validate`), and blank the container label: `subgraph stage1[" "]`. Edges stop at node borders and never cross the text. Bare empty brackets `subgraph id[]` are a parse error — a quoted single space is the blank form.
+- Keeping a real title: pad it below the border with a leading break — `subgraph worker["<br/>Worker"]`.
+- No invisible links (`~~~`) for positioning: the syntax postdates Mermaid 10.3 and older renderers fail the whole diagram. Real edges order title nodes naturally.
+
+## Disconnected Pieces
+
+A node or subgraph with no edges is a separate layout component: the renderer packs it wherever it likes and grows the canvas to fit — a legend band pushes the whole diagram sideways or floats mid-flow. Keep legends, notes, and decoration out of the diagram entirely (text in the host document beneath the diagram); a flowchart draws only the flow.

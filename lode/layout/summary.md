@@ -25,7 +25,8 @@ agent-skills/
 │   │   ├── skill-verify/
 │   │   ├── software-documentation/
 │   │   ├── deadpan-reductive-observation/
-│   │   └── resolve-worktree-to-primary/
+│   │   ├── resolve-worktree-to-primary/
+│   │   └── software-diagrams/
 │   ├── agents -> ../.zcode/agents    # agent alias
 │   └── commands -> ../.zcode/commands  # command alias
 ├── .zcode/

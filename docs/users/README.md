@@ -19,6 +19,7 @@ fresh machine to a working skill, in plain language.
 | `software-documentation` | Writes and keeps your project's documentation true — one audience per page, one home per fact, a terminology guide, and pages that say what the system does now, updated in the same change as the code. No browser or account needed. | [software-documentation](software-documentation.md) |
 | `deadpan-reductive-observation` | Turns an observation into one short, deadpan, reductive one-liner that feels obvious in retrospect — "a video meeting is just six people watching one person discover the mute button". Ask for alternatives and it researches the subject for genuinely different angles. No tools, browser, or account needed. | [deadpan-reductive-observation](deadpan-reductive-observation.md) |
 | `resolve-worktree-to-primary` | Finishes work in a Git linked worktree: integrates its branch into the primary worktree's checked-out branch — choosing fast-forward, squash, rebase, or merge from the repo's own policy and history — resolves conflicts by what each side meant, proves the integration, then removes the worktree and its branch. No forced cleanup, never pushes. | [resolve-worktree-to-primary](resolve-worktree-to-primary.md) |
+| `software-diagrams` | Creates and updates software and infrastructure diagrams (sequence, state, ERD, class, architecture, deployment, network/DR topology, DFD/threat model, messaging, CI/CD, observability, workflows, dependencies) in Mermaid or uncompressed draw.io XML — snapping to the right standard type, grounded in real code, theme-safe, with below-diagram legends and rendered verification when local CLI tools are available. | [software-diagrams](software-diagrams.md) |
 | `dotnet-practices-reviewer` | A read-only reviewer agent for .NET changesets. It judges async composition, cancellation, background work, streaming, I/O boundaries, concurrency shape, and modern API use against Microsoft guidance and the project's built-in mechanisms, and returns prioritized findings — it never edits files. | [dotnet-practices-reviewer](dotnet-practices-reviewer.md) |
 
 The reviewer agent is a subagent definition rather than a skill: your app
@@ -59,6 +60,7 @@ confirm — never a canned one.
 - **Write or fix your project's documentation** → `software-documentation`.
 - **Turn an observation into a deadpan one-liner** → `deadpan-reductive-observation`.
 - **Finish a worktree and fold it back into the primary branch** → `resolve-worktree-to-primary`.
+- **Create or update Mermaid or draw.io software diagrams** → `software-diagrams`.
 - **Review a .NET changeset for async and modern-API correctness** → `dotnet-practices-reviewer`.
 
 ## Get and use it

@@ -47,8 +47,11 @@ agent-skills/
 │   │   │   └── SKILL.md
 │   │   ├── deadpan-reductive-observation/
 │   │   │   └── SKILL.md
-│   │   └── resolve-worktree-to-primary/
-│   │       └── SKILL.md
+│   │   ├── resolve-worktree-to-primary/
+│   │   │   └── SKILL.md
+│   │   └── software-diagrams/
+│   │       ├── SKILL.md
+│   │       └── references/
 │   ├── agents -> ../.zcode/agents    # agent alias
 │   └── commands -> ../.zcode/commands  # command alias
 ├── .zcode/

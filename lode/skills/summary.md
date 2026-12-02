@@ -250,6 +250,14 @@ and keeps no runtime state. It is documented in
 with its entry in
 [resolve-worktree-to-primary.md](resolve-worktree-to-primary.md).
 
+`software-diagrams` is the catalog's software-diagramming skill: it creates and
+updates Mermaid (`.mmd` or Markdown fences) and uncompressed draw.io XML
+(`.drawio`) diagrams with theme-safe styling, below-diagram legends, and render
+validation via local CLI tools when available. It belongs to no group, carries
+three `references/` files, and keeps no runtime state. It is documented in
+[`docs/users/software-diagrams.md`](../../docs/users/software-diagrams.md)
+with its entry in [software-diagrams.md](software-diagrams.md).
+
 Invocation syntax is host-specific: Claude Code, Copilot, and Cursor use
 `/skill-name`, OpenCode uses `@skill-id`, Codex uses `$skill-name`, and Gemini CLI
 activates skills through the agent with consent. OpenCode's `/` menu is commands
