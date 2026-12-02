@@ -30,6 +30,8 @@ Treat as priority, not optional polish.
 - Short subtitle, caption, or nearby context sentence explaining scope.
 - Bold labels for major nodes/groups.
 - Regular text for small annotations, examples, code-like snippets.
+- Multi-part node bodies get explicit hierarchy: bold heading, a visual gap before the body, then numbered or bulleted `action → outcome` items — never stacked unpunctuated prose lines.
+- A node needing more than a heading plus 2–3 short items to stay legible → split it into separate nodes or move the detail to surrounding prose.
 - All text visibly contrasts with the immediate surface behind it.
 - No white/near-white text on light fills, light page areas, or light local label treatments.
 - No dark/near-dark text on dark fills, dark page areas, or dark local label treatments.

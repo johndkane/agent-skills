@@ -97,7 +97,7 @@ Priority:
 
 ## Mermaid
 
-Read [references/mermaid.md](references/mermaid.md) before writing or editing Mermaid diagrams — it owns Mermaid declaration syntax per standard diagram type, editing rules, parser-safe labels, subgraph title rendering, disconnected pieces, and `mmdc`/`npx` CLI validation.
+Read [references/mermaid.md](references/mermaid.md) before writing or editing Mermaid diagrams — it owns Mermaid declaration syntax per standard diagram type, editing rules, parser-safe labels, multi-line label structure, subgraph title rendering, disconnected pieces, and `mmdc`/`npx` CLI validation.
 
 ## Draw.io
 
@@ -121,7 +121,7 @@ Read [references/styling.md](references/styling.md) when applying color, contras
 
 ## Validation
 
-Structural checks prove syntax; only a render proves readability. Title/border overlaps, edges through labels, and layout blowouts appear only in the render — inspect rendered output before completing.
+Structural checks prove syntax; only a render proves readability. Title/border overlaps, edges through labels, wrapped node text collapsing into run-on blocks, and layout blowouts appear only in the render — inspect rendered output before completing.
 
 **Cross-format checks:**
 - Every edge starts and ends on an actual rendered node or shape.

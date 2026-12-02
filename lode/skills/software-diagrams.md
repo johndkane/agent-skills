@@ -14,7 +14,7 @@ Project-agnostic and applicable to any software solution.
 .agents/skills/software-diagrams/
 ├── SKILL.md                           # workflow, type snapping, format priority, routing, cross-format validation, checklist
 └── references/
-    ├── mermaid.md                     # Mermaid declaration map, label safety, subgraph titles, disconnected pieces, mmdc/npx CLI
+    ├── mermaid.md                     # Mermaid declaration map, label safety, multi-line labels, subgraph titles, disconnected pieces, mmdc/npx CLI
     ├── drawio.md                      # raw XML schema, encoded decoding, page bg, label vertices, XML checklist, CLI
     └── styling.md                     # palette, contrast, connectors vs containers, layout, below-diagram legends
 ```
@@ -57,7 +57,9 @@ human overview docs live on the `docs/users/` page.
   variant, including unstyled defaults.
 - **Mermaid safety** (`references/mermaid.md`) — single top-level declaration,
   edges to concrete nodes (not subgraph IDs), parser-safe plain labels,
-  bg-transparent connector labels, subgraph-title collision fixes
+  bg-transparent connector labels, multi-line labels kept to short lines with
+  explicit `<b>`/`<br/><br/>` hierarchy so narrow auto-wrap cannot fuse them
+  into run-on text, subgraph-title collision fixes
   (`subgraph id[" "]` + internal title node or `<br/>` padding; no `~~~`), and
   no disconnected clusters.
 - **draw.io raw XML** (`references/drawio.md`) — `compressed="false"`, explicit
@@ -65,7 +67,9 @@ human overview docs live on the `docs/users/` page.
   `source`/`target` IDs, `Background Style = None` / `labelBackgroundColor=none;`
   for transparent non-connector text, and dedicated semi-opaque label vertices
   (`fillOpacity=70`) for edge and branch labels.
-- **Render verification** — syntax checks are insufficient; inspect rendered
+- **Render verification** — syntax checks are insufficient: title/border
+  overlaps, edges through labels, wrapped label text collapsing into run-on
+  blocks, and layout blowouts appear only in the render; inspect rendered
   output using local `mmdc` (or `npx -y @mermaid-js/mermaid-cli` with a
   puppeteer config pointing at a local Chromium-based browser using forward
   slashes) or local `drawio` CLI before completing, falling back to

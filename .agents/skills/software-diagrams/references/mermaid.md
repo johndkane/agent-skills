@@ -59,6 +59,7 @@ erDiagram
 
 - Single top-level diagram declaration per fenced block or `.mmd` file unless the user wants multiple.
 - Short, stable node IDs and concise, human-readable, parser-safe labels; avoid inline paragraphs.
+- Multi-line labels wrap at a narrow render width and fuse into run-on text — structure them per `## Multi-Line Node Labels` below.
 - Subgraphs only when they materially clarify grouping.
 - Edges connect concrete nodes, not subgraph IDs; prefer nearby concrete or anchor nodes over distant container-like targets.
 - No over-styling with classes unless styling carries meaning.
@@ -121,3 +122,26 @@ Mermaid draws a subgraph title straddling the container's top border — exactly
 ## Disconnected Pieces
 
 A node or subgraph with no edges is a separate layout component: the renderer packs it wherever it likes and grows the canvas to fit — a legend band pushes the whole diagram sideways or floats mid-flow. Keep legends, notes, and decoration out of the diagram entirely (text in the host document beneath the diagram); a flowchart draws only the flow.
+
+## Multi-Line Node Labels
+
+Flowchart nodes with HTML labels auto-wrap at a narrow default width (~200px in stock `mermaid-cli`, roughly 20–25 characters per line). Each `<br/>`-separated clause wraps independently, and long clauses fuse into one undifferentiated run-on block, often splitting hyphenated terms mid-word. The defect is invisible in source; only the render shows it.
+
+- Keep every logical line short — ~25 characters or fewer — so items stay compact and don't wrap into each other.
+- Quote the label and build hierarchy explicitly: `<b>` on the heading and key terms, `<br/><br/>` between heading and body, then numbered or bulleted `action → outcome` lines.
+- More than a heading plus 2–3 short items → split into separate nodes or move the detail to surrounding prose (see [references/styling.md](styling.md) Labeling).
+- HTML labels are the default in `mermaid-cli` and most viewers; where a renderer has them off, use single-line labels instead.
+
+Valid source, unreadable render (fenced as `text` so viewers don't render it):
+
+```text
+flowchart TD
+    step[Follow-up actions finish the order<br/>release the held funds once confirmed<br/>archive the record when everything settles]
+```
+
+Prefer (quoted label, explicit hierarchy, short numbered lines):
+
+```mermaid
+flowchart TD
+    step["<b>Follow-up actions</b><br/><br/>1. <b>release</b> → funds freed<br/>2. <b>archive</b> → record closed"]
+```
