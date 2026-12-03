@@ -49,9 +49,13 @@ agent-skills/
 │   │   │   └── SKILL.md
 │   │   ├── resolve-worktree-to-primary/
 │   │   │   └── SKILL.md
-│   │   └── software-diagrams/
+│   │   ├── software-diagrams/
+│   │   │   ├── SKILL.md
+│   │   │   └── references/
+│   │   └── meme-finder/
 │   │       ├── SKILL.md
-│   │       └── references/
+│   │       ├── references/
+│   │       └── scripts/
 │   ├── agents -> ../.zcode/agents    # agent alias
 │   └── commands -> ../.zcode/commands  # command alias
 ├── .zcode/

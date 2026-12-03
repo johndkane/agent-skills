@@ -258,6 +258,18 @@ three `references/` files, and keeps no runtime state. It is documented in
 [`docs/users/software-diagrams.md`](../../docs/users/software-diagrams.md)
 with its entry in [software-diagrams.md](software-diagrams.md).
 
+`meme-finder` is the catalog's meme-retrieval skill: it finds existing internet
+memes from descriptions, vague memories, misremembered captions, visuals, or
+situations across three modes (exact retrieval, situational discovery, template
+discovery) using free keyless sources (Know Your Meme, Reddit via web search,
+Imgflip, Memegen.link) and an optional stdlib-only Python 3 template helper
+(`scripts/lookup_templates.py`). It belongs to no group, keeps no runtime state,
+carries three `references/` files and one script, caps visual inspection at 8
+candidates per request with `unavailable` reporting and a no-private-identity
+rule, and falls back honestly when tools or results are absent. It is documented
+in [`docs/users/meme-finder.md`](../../docs/users/meme-finder.md) with its entry
+in [meme-finder.md](meme-finder.md).
+
 Invocation syntax is host-specific: Claude Code, Copilot, and Cursor use
 `/skill-name`, OpenCode uses `@skill-id`, Codex uses `$skill-name`, and Gemini CLI
 activates skills through the agent with consent. OpenCode's `/` menu is commands

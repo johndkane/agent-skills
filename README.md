@@ -92,6 +92,17 @@ and the whole folder is what gets copied into whichever app you use.
   when available. Needs file access; shell rendering is optional.
   [Read more](docs/users/software-diagrams.md)
 
+- **[`meme-finder`](.agents/skills/meme-finder/SKILL.md)** — finds existing
+  internet memes from what you remember: a vague description, a mangled
+  caption, a visual ("two Spider-Men pointing at each other"), or a situation
+  you need a meme for. It reads the intent behind your description, searches
+  Know Your Meme, Reddit, Imgflip, and image search iteratively, inspects the
+  candidates when it can see images, and returns up to 5 clean matches with
+  direct image URLs and source links — every URL from a real search result,
+  never invented. If nothing good turns up, it says so instead of padding.
+  Needs web or image search; vision and Python 3 are optional.
+  [Read more](docs/users/meme-finder.md)
+
 - **[`skill-verify`](.agents/skills/skill-verify/SKILL.md)** — the housekeeping
   skill for this repository: it checks that a skill is put together correctly
   (frontmatter, links, size, privacy) and reports what passes and what doesn't,

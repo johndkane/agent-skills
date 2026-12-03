@@ -26,7 +26,8 @@ agent-skills/
 │   │   ├── software-documentation/
 │   │   ├── deadpan-reductive-observation/
 │   │   ├── resolve-worktree-to-primary/
-│   │   └── software-diagrams/
+│   │   ├── software-diagrams/
+│   │   └── meme-finder/
 │   ├── agents -> ../.zcode/agents    # agent alias
 │   └── commands -> ../.zcode/commands  # command alias
 ├── .zcode/

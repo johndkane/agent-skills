@@ -31,6 +31,7 @@ needed: choose a skill, get it, and use it.
 | [dotnet-practices-reviewer](users/dotnet-practices-reviewer.md) | Read-only reviewer agent for .NET changesets: asynchrony, cancellation, background work, streaming, I/O boundaries, concurrency, modern API use — prioritized findings, never edits |
 | [resolve-worktree-to-primary](users/resolve-worktree-to-primary.md) | Finish a Git linked worktree: integrate its branch into the primary worktree's checkout with the right strategy, resolve conflicts by intent, verify, then clean up — no forced Git, never pushes |
 | [software-diagrams](users/software-diagrams.md) | Create or update software and infrastructure diagrams in Mermaid or uncompressed draw.io XML: snaps to standard types, grounded in real code, theme-safe, below-diagram legends, and render-verified |
+| [meme-finder](users/meme-finder.md) | Find existing memes from vague memories, misremembered captions, visual descriptions, or situations — exact vs. approximate labeled, source links shown, honest empty results |
 
 ## Operators
 
