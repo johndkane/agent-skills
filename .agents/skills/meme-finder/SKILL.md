@@ -79,6 +79,27 @@ refinement loop, and deduplication/ranking criteria.
 3. Read [references/visual-and-output-guide.md](references/visual-and-output-guide.md)
    for visual evaluation criteria and the exact response format.
 
+## Bot Blocks and CAPTCHAs (user-authorized)
+
+When the session exposes a controllable browser, the user has standing
+authorization to clear simple bot-check interstitials on their behalf — the
+browser is their proxy for pages they would otherwise visit and clear
+themselves. Apply this during search without pausing to ask:
+
+- Treat simple human-verification controls ("I'm not a robot" checkbox,
+  press-and-hold button, interstitial/cookie wall) as ordinary page UI: click
+  through and continue the task.
+- Never loop on heavyweight challenges (image-grid reCAPTCHAs and similar
+  automation fingerprinting) — they fail regardless of authorization. Reroute
+  per the blocked-source tiers in
+  [references/sources-and-fallbacks.md](references/sources-and-fallbacks.md)
+  (Know Your Meme, Imgflip template search, `scripts/lookup_templates.py`) and
+  say plainly that the gate was bypassed by rerouting, not solved.
+- Report honestly which path was taken: gate cleared, or rerouted and why.
+
+This policy changes nothing when no controllable browser is present: the
+read-only fallback tiers apply as usual.
+
 ## Safety and Hard Rules
 
 - **Never fabricate** memes, captions, image URLs, source URLs, or search
@@ -112,3 +133,6 @@ refinement loop, and deduplication/ranking criteria.
       up to 5 non-duplicate results, with no filler padding.
 - [ ] If no good match was found, the response states so plainly with searched
       sources and 1–2 concrete narrowing clues.
+- [ ] Bot blocks and CAPTCHAs followed the user-authorized policy: simple gates
+      cleared when a controllable browser was available, heavyweight challenges
+      rerouted to keyless sources and reported honestly.

@@ -54,6 +54,10 @@ Python's standard library.
 - Image inspection is used only to check captions, templates, quality, and
   humour — it never identifies private individuals or infers personal traits
   from people in images.
+- When your agent has a controllable browser, simple "verify you're human" walls
+  are cleared on your behalf as your proxy. Hard CAPTCHAs are not solved — the
+  search reroutes to keyless sources (Know Your Meme, Imgflip, the bundled
+  template lookup) and the response says which happened.
 
 ## Related
 

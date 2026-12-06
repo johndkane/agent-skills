@@ -84,10 +84,15 @@ Output schema:
 2. **Verbatim URLs only** — every image URL and source URL comes verbatim from
    a tool result in the active run; never reconstructs URL patterns or fabricates
    captions.
-3. **Read-only discovery, not browser driving** — uses host web search, image
-   search, read-only web fetch, vision, and optional `scripts/lookup_templates.py`.
-   It never drives an interactive browser session, so browser-cadence and
-   browser-setup rules do not apply, and it joins no skill group.
+3. **Read-only discovery; browser only for bot-check gates** — uses host web
+   search, image search, read-only web fetch, vision, and optional
+   `scripts/lookup_templates.py`. It does not browse as its search method, so
+   browser-cadence and browser-setup rules do not apply and it joins no skill
+   group. The one exception is the user-authorized bot-check policy in
+   `SKILL.md`: when a controllable browser is present in the session, simple
+   human-verification gates are cleared as the user's proxy, and heavyweight
+   challenges (image-grid reCAPTCHAs and similar) are rerouted to keyless
+   sources rather than solved.
 4. **Visual inspection scope and guardrails** — unlike the X profile-scoring
    skills (where text is default and multimodal analysis of an account's posts is
    opt-in), checking candidate meme images is central to meme retrieval when
