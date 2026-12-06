@@ -1,6 +1,6 @@
 ---
 name: software-documentation
-description: Write and keep software documentation true — one audience per page, one home per fact, a central terminology guide, current-state-only currency, diagrams beside the page that owns them, plain portable markdown, and code-level doc comments. Use when writing, restructuring, or refreshing documentation content for a software project. Not for changelogs, decision records, or run logs — durable pages carry the current state only. Default placement is docs/ with users/, operators/, and developers/ subfolders unless the repository or the user specifies otherwise.
+description: Write and keep software documentation true — one audience per page, one home per fact, a central terminology guide, current-state-only currency, diagrams beside the page that owns them, plain portable markdown, code-level doc comments, and walkthroughs that qualify ambiguous nouns, gloss terms at first use, and name where every command runs. Use when writing, restructuring, or refreshing documentation content for a software project. Not for changelogs, decision records, or run logs — durable pages carry the current state only. Default placement is docs/ with users/, operators/, and developers/ subfolders unless the repository or the user specifies otherwise.
 ---
 
 # Software Documentation
@@ -38,7 +38,14 @@ How to write and maintain documentation for a software project: structure rules 
 - A central terminology guide owns the project's terms — default `docs/terminology.md`, beside the audience folders — and every documented term is defined there exactly once.
 - Spell acronyms out at first use in a document — "International Business Machines (IBM)" — then the acronym alone.
 - Expand vague or ambiguous jargon at first use the same way: a bare "rail" is opaque to a new reader, so introduce it as the fuller name or define it in the guide before relying on it.
+- Qualify a noun that more than one thing in the system could answer to, wherever it could be misread, not only at first use — "the migration workspace's root", never a bare "the workspace's root"; "the legacy solution" or "the target solution", never a bare "the solution". Shorten a term only after the page has already spelled it out.
 - Definitions are positive: the guide always says what a term or acronym is, never what it is not — a clear definition makes disambiguation-by-negation unnecessary.
+
+## Walkthroughs and Guides
+
+- A walkthrough carries a newcomer step by step: it states what must exist before the first step, glosses each term the newcomer may not know inline at its first mention in the guide, and names the place every command and action runs from. The central guide keeps the full definition; the walkthrough restates it compactly for its audience — a link alone does not teach.
+- A step that runs a command or takes an action names where it happens unless that is obvious: the directory to be in, the repository it touches, or that the place does not matter. State the general rule once, and name each exception at the step where it occurs — never as a parallel section that restates another page.
+- Show the concrete once, then derive the placeholders from it: one worked example with a real change of directory and the full command using example paths, and every placeholder (`<path>`, `{{TEMPLATE}}`) defined from that example.
 
 ## External References
 
@@ -79,3 +86,5 @@ How to write and maintain documentation for a software project: structure rules 
 - [ ] Every referenced path resolves.
 - [ ] Every index entry names what is on disk.
 - [ ] The audience boundaries hold.
+- [ ] A walkthrough states its prerequisites, glosses terms at first mention, and says where every step runs.
+- [ ] Nouns that could name more than one thing are qualified.

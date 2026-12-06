@@ -26,7 +26,8 @@ current state only, and history lives elsewhere.
 | One audience per page | Every page serves one reader — a user, an operator, a developer, or a decision-maker. Another audience gets a link to their page, never a restatement. |
 | A place for everything | A project without a docs layout gets `docs/` split into `users/`, `operators/`, and `developers/`, indexed by `docs/README.md`. A layout that already exists stays as it is. |
 | One home per fact | Every fact, procedure, and diagram is stated completely once, on the page that owns it; everything else links to it. |
-| Terminology guide | Terms are defined exactly once, in a central guide beside the audience folders. |
+| Terminology guide | Terms are defined exactly once, in a central guide beside the audience folders. A noun that could name more than one thing ("the workspace", "the solution") is qualified wherever it could be misread. |
+| Walkthroughs that carry a newcomer | A walkthrough states what to have before step 1, glosses terms the newcomer may not know at their first mention, and names where every command runs; one worked example with real paths defines the placeholders. |
 | Cited sources | Every external reference carries the link and the source's name in the prose; official vendor sources first. |
 | Current state only | Pages say what the system does now — no changelogs, no decision history, no stale completion claims. |
 | Write with the change | A behavior change updates the pages, indexes, and diagrams it touches in the same change. |

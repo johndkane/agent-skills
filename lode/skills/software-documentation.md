@@ -25,6 +25,13 @@ from this one, and this catalog's copy is the one this repository documents.
   else links. Terms defined once in the terminology guide, positively (what a
   term is, never what it is not); acronyms and opaque jargon expanded at first
   use.
+- **Walkthroughs and guides** — a walkthrough states its prerequisites, glosses
+  newcomer terms inline at their first mention in the guide, and names the
+  place every command and action runs from: the general rule once, each
+  exception at the step, never a parallel section restating another page. One
+  worked example with real paths defines every placeholder. A noun several
+  things could answer to is qualified wherever it could be misread, and
+  shortened only after the page has spelled it out.
 - **External references** — link plus named source in the prose, never a bare
   link or unnamed paraphrase; official vendor sources first.
 - **Current state only** — no changelogs, decision history, run-specific
