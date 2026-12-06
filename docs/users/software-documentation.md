@@ -23,7 +23,7 @@ current state only, and history lives elsewhere.
 
 | Rule | What it enforces |
 | --- | --- |
-| One audience per page | Every page serves one reader — a user, an operator, a developer, or a decision-maker. Another audience gets a link to their page, never a restatement. |
+| One audience per page | First it pins down who each role is in your project — a library's user is a developer embedding it; a small service's operator and user can be the same person — then every page serves one of them. The role definitions live once in the terminology guide, and another audience gets a link to their page, never a restatement. |
 | A place for everything | A project without a docs layout gets `docs/` split into `users/`, `operators/`, and `developers/`, indexed by `docs/README.md`. A layout that already exists stays as it is. |
 | One home per fact | Every fact, procedure, and diagram is stated completely once, on the page that owns it; everything else links to it. |
 | Terminology guide | Terms are defined exactly once, in a central guide beside the audience folders. A noun that could name more than one thing ("the workspace", "the solution") is qualified wherever it could be misread. |

@@ -15,9 +15,13 @@ from this one, and this catalog's copy is the one this repository documents.
   subfolders, a `docs/README.md` index of one row per document, and
   `docs/terminology.md` beside them. An existing layout or a user-specified
   shape overrides the default; the skill keeps that split.
-- **One audience per page** — user, operator, developer, or decision-maker; a
-  second audience gets a link, never a restatement. `README.md` is a
-  visitor-level introduction only. Index pages are scannable tables.
+- **One audience per page** — user, operator, developer, or decision-maker;
+  the labels are generic, so the project's terminology guide defines each role
+  in that project's context — a library's user is a developer embedding it, a
+  one-person service's operator and user can be the same person — and pages
+  land by the definition, never the label alone. A second audience gets a
+  link, never a restatement. `README.md` is a visitor-level introduction
+  only. Index pages are scannable tables.
 - **Configuration split** — operator pages own the deployment reference (every
   key, effect, precedence, default, secret handling); developer pages own the
   configuration system's mechanics; each rewritten per audience, linked across.

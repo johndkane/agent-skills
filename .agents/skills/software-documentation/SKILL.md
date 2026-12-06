@@ -1,6 +1,6 @@
 ---
 name: software-documentation
-description: Write and keep software documentation true — one audience per page, one home per fact, a central terminology guide, current-state-only currency, diagrams beside the page that owns them, plain portable markdown, code-level doc comments, and walkthroughs that qualify ambiguous nouns, gloss terms at first use, and name where every command runs. Use when writing, restructuring, or refreshing documentation content for a software project. Not for changelogs, decision records, or run logs — durable pages carry the current state only. Default placement is docs/ with users/, operators/, and developers/ subfolders unless the repository or the user specifies otherwise.
+description: Write and keep software documentation true — one audience per page anchored to role definitions for the project (who its user, operator, developer, and decision-maker are), one home per fact, a central terminology guide, current-state-only currency, diagrams beside the page that owns them, plain portable markdown, code-level doc comments, and walkthroughs that qualify ambiguous nouns, gloss terms at first use, and name where every command runs. Use when writing, restructuring, or refreshing documentation content for a software project. Not for changelogs, decision records, or run logs — durable pages carry the current state only. Default placement is docs/ with users/, operators/, and developers/ subfolders unless the repository or the user specifies otherwise.
 ---
 
 # Software Documentation
@@ -17,6 +17,7 @@ How to write and maintain documentation for a software project: structure rules 
 
 ## One Audience Per Page
 
+- Define the core roles in the project's context before placing pages: the labels are generic, their meaning is not — a library's user is a developer embedding it, and a one-person service can make its operator and user the same person. The terminology guide owns one definition per role — user, operator, developer, decision-maker, plus any role the project names — and every page lands in an audience by that definition, never the label alone.
 - Decide who a page serves before writing: a person using the software, operating a deployment, building or changing the codebase, or deciding about it. One audience per document and per section.
 - Never blend audiences. Where another audience needs a fact, link to their page instead of restating it. A fact several audiences need is rewritten for each audience at its own home — never copied, never allowed to drift into variants.
 - `README.md` is a visitor-level introduction: what the project is and a first run. Never a manual, an index, or a scratch area.
@@ -85,6 +86,6 @@ How to write and maintain documentation for a software project: structure rules 
 
 - [ ] Every referenced path resolves.
 - [ ] Every index entry names what is on disk.
-- [ ] The audience boundaries hold.
+- [ ] The audience boundaries hold: the core roles are defined in the project's context, and every page's placement follows those definitions.
 - [ ] A walkthrough states its prerequisites, glosses terms at first mention, and says where every step runs.
 - [ ] Nouns that could name more than one thing are qualified.
